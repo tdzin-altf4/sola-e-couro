@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sola & Couro — Sapataria Artesanal</title>
+<meta name="description" content="Sola & Couro — sapatos sob medida e reforma de calçados, feitos à mão em couro legítimo.">
+<style>
+  :root{
+    --leather:#6B4226;
+    --leather-deep:#482C18;
+    --tan:#C99B5F;
+    --cream:#F5EDE0;
+    --cream-2:#EADFC8;
+    --ink-soft:#6B5C48;
+    --line:#DCC9A0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream); color:var(--leather-deep); font-family:Georgia,'Iowan Old Style',serif; line-height:1.65;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 36px;}
+  .sans{font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif;}
+
+  nav{position:sticky; top:0; z-index:50; background:rgba(245,237,224,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  .nav-row{display:flex; justify-content:space-between; align-items:center; padding:22px 36px;}
+  .brand{font-size:21px; letter-spacing:0.3px; display:flex; align-items:center; gap:10px;}
+  .brand .stitch{width:16px; height:2px; background:repeating-linear-gradient(90deg, var(--tan) 0 3px, transparent 3px 6px);}
+  .brand span{color:var(--tan);}
+  .nav-links{display:flex; gap:32px; font-family:'Segoe UI',sans-serif;}
+  .nav-links a{font-size:12.5px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--leather);}
+  .menu-toggle{display:none; background:none; border:none; font-size:22px; cursor:pointer; color:var(--leather-deep);}
+
+  /* HERO — martelo batendo (tap loop) */
+  .hero{padding:60px 0 0; position:relative; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  .eyebrow{font-family:'Segoe UI',sans-serif; font-size:12.5px; letter-spacing:2px; text-transform:uppercase; color:var(--leather); margin-bottom:22px;}
+  h1{font-weight:400; font-size:46px; line-height:1.18; margin-bottom:24px;}
+  h1 em{font-style:italic; color:var(--leather);}
+  .hero p{font-size:16.5px; color:var(--ink-soft); max-width:440px; margin-bottom:32px;}
+  .btn{font-family:'Segoe UI',sans-serif; font-size:12.5px; letter-spacing:1px; text-transform:uppercase; padding:15px 28px; display:inline-block; transition:all .25s ease;}
+  .btn-solid{background:var(--leather-deep); color:var(--cream);}
+  .btn-solid:hover{background:var(--leather);}
+  .btn-line{border:1px solid var(--leather-deep); color:var(--leather-deep); margin-left:12px;}
+  .btn-line:hover{background:var(--leather-deep); color:var(--cream);}
+
+  .workbench{position:relative; display:flex; justify-content:center; align-items:center; height:320px;}
+  .anvil-photo{width:min(65vw,300px); aspect-ratio:4/3; border-radius:8px; overflow:hidden; box-shadow:0 25px 50px rgba(72,44,24,0.25);}
+  .anvil-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .hammer{position:absolute; top:-10px; right:18%; width:70px; height:70px; transform-origin:85% 15%; animation:hammer-tap 1.2s ease-in-out infinite;}
+  .hammer svg{width:100%; height:100%;}
+  .impact-ring{
+    position:absolute; bottom:36px; right:24%; width:14px; height:14px; border-radius:50%;
+    border:2px solid var(--tan); opacity:0; animation:impact-pulse 1.2s ease-out infinite;
+  }
+  @keyframes hammer-tap{
+    0%,100%{ transform:rotate(-28deg); }
+    45%{ transform:rotate(-28deg); }
+    55%{ transform:rotate(2deg); }
+    65%{ transform:rotate(-10deg); }
+  }
+  @keyframes impact-pulse{
+    0%,50%{ opacity:0; transform:scale(0.6); }
+    58%{ opacity:0.9; transform:scale(1); }
+    75%{ opacity:0; transform:scale(2.2); }
+    100%{ opacity:0; }
+  }
+
+  section{padding:90px 0;}
+  .section-head{max-width:560px; margin:0 auto 52px; text-align:center;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  h2{font-weight:400; font-size:34px;}
+  h2 em{font-style:italic; color:var(--leather);}
+  .section-head p{color:var(--ink-soft); font-size:15px; margin-top:14px; font-family:'Segoe UI',sans-serif;}
+
+  /* SERVICOS */
+  .services{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .service{background:var(--cream); padding:0;}
+  .service .s-photo{aspect-ratio:1/1; overflow:hidden;}
+  .service .s-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .service .s-info{padding:20px;}
+  .service h3{font-size:16.5px; margin-bottom:6px;}
+  .service .price{font-family:'Segoe UI',sans-serif; font-size:13.5px; color:var(--leather);}
+
+  /* PROCESSO */
+  .process{background:var(--leather-deep); color:var(--cream);}
+  .proc-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(245,237,224,0.14);}
+  .proc-step{padding:0 24px 0 0;}
+  .proc-step .num{font-family:'Segoe UI',sans-serif; font-size:12px; color:var(--tan); margin-bottom:16px;}
+  .proc-step h3{font-size:18px; margin-bottom:10px;}
+  .proc-step p{font-size:13.5px; color:#D8C7A8; font-family:'Segoe UI',sans-serif;}
+
+  .contact-inner{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  .info-row{padding:16px 0; border-bottom:1px solid var(--line); font-size:15px; font-family:'Segoe UI',sans-serif;}
+  .info-row span{display:block; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:5px;}
+
+  footer{border-top:1px solid var(--line); padding:34px 0; font-family:'Segoe UI',sans-serif;}
+  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--ink-soft);}
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .hammer, .impact-ring{ animation:none; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+  }
+
+  @media(max-width:900px){
+    .nav-links{
+      display:none; position:fixed; top:66px; left:0; right:0; z-index:60;
+      flex-direction:column; align-items:center; gap:20px;
+      background:var(--cream); border-bottom:1px solid var(--line); padding:26px 0;
+    }
+    .nav-links.open{display:flex;}
+    .menu-toggle{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    h1{font-size:32px;}
+    .services{grid-template-columns:1fr 1fr;}
+    .proc-grid{grid-template-columns:1fr 1fr; gap:30px;}
+    .contact-inner{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
+    <div class="brand"><span class="stitch"></span>Sola & Couro</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#contato">Visitar</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Sapataria e reforma de calçados</div>
+      <h1>Sapato bom não é<br>descartado — é <em>restaurado</em>.</h1>
+      <p>Fazemos sapatos sob medida e reformamos calçados de couro com técnica de sapataria tradicional, sola a sola, ponto a ponto.</p>
+      <a href="#servicos" class="btn btn-solid">Ver serviços</a>
+      <a href="#contato" class="btn btn-line">Levar meu calçado</a>
+    </div>
+    <div class="workbench">
+      <div class="anvil-photo">
+        <img src="https://images.pexels.com/photos/18425418/pexels-photo-18425418.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Sapateiro trabalhando em oficina tradicional">
+      </div>
+      <div class="hammer">
+        <svg viewBox="0 0 70 70">
+          <rect x="30" y="10" width="8" height="45" rx="3" fill="var(--tan)"/>
+          <rect x="10" y="4" width="30" height="16" rx="4" fill="var(--leather-deep)"/>
+        </svg>
+      </div>
+      <div class="impact-ring"></div>
+    </div>
+  </div>
+</header>
+
+<section id="servicos" class="wrap">
+  <div class="section-head reveal">
+    <div class="eyebrow">O que fazemos</div>
+    <h2>Do sapato novo <em>ao restaurado</em></h2>
+  </div>
+  <div class="services">
+    <div class="service reveal">
+      <div class="s-photo"><img src="https://images.pexels.com/photos/12164656/pexels-photo-12164656.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sapato de couro artesanal"></div>
+      <div class="s-info">
+        <h3>Sapato Sob Medida</h3>
+        <div class="price">A partir de R$ 890</div>
+      </div>
+    </div>
+    <div class="service reveal" style="transition-delay:.06s">
+      <div class="s-photo"><img src="https://images.pexels.com/photos/34510831/pexels-photo-34510831.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Reforma de sapato de couro"></div>
+      <div class="s-info">
+        <h3>Troca de Sola</h3>
+        <div class="price">A partir de R$ 120</div>
+      </div>
+    </div>
+    <div class="service reveal" style="transition-delay:.12s">
+      <div class="s-photo"><img src="https://images.pexels.com/photos/6462163/pexels-photo-6462163.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Artesão costurando couro"></div>
+      <div class="s-info">
+        <h3>Costura & Reparo</h3>
+        <div class="price">A partir de R$ 60</div>
+      </div>
+    </div>
+    <div class="service reveal" style="transition-delay:.18s">
+      <div class="s-photo"><img src="https://images.pexels.com/photos/30954129/pexels-photo-30954129.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sapateiro finalizando calçado"></div>
+      <div class="s-info">
+        <h3>Tingimento & Polimento</h3>
+        <div class="price">A partir de R$ 45</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="process">
+  <div class="wrap" style="padding:80px 0;">
+    <div class="section-head reveal" style="margin-bottom:56px;">
+      <div class="eyebrow" style="color:var(--tan);">Como trabalhamos</div>
+      <h2 style="color:var(--cream);">Da forma <em style="color:var(--tan);">ao sapato pronto</em></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-step reveal"><div class="num">01</div><h3>Molde</h3><p>Forma de madeira feita sob suas medidas exatas.</p></div>
+      <div class="proc-step reveal" style="transition-delay:.06s"><div class="num">02</div><h3>Corte</h3><p>Couro selecionado e cortado à mão conforme o molde.</p></div>
+      <div class="proc-step reveal" style="transition-delay:.12s"><div class="num">03</div><h3>Costura</h3><p>Cabedal costurado à mão, ponto duplo de segurança.</p></div>
+      <div class="proc-step reveal" style="transition-delay:.18s"><div class="num">04</div><h3>Acabamento</h3><p>Sola aplicada, polimento e tingimento final.</p></div>
+    </div>
+  </div>
+</div>
+
+<section id="contato" class="wrap">
+  <div class="contact-inner">
+    <div>
+      <div class="section-head reveal" style="text-align:left; margin-bottom:24px;">
+        <div class="eyebrow">Visite a oficina</div>
+        <h2>Aberto de <em>segunda a sábado</em></h2>
+      </div>
+      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+    </div>
+    <div>
+      <div class="info-row"><span>Endereço</span>Rua dos Sapateiros, 120 — Centro</div>
+      <div class="info-row"><span>Horário</span>Segunda a sábado, 8h às 18h</div>
+      <div class="info-row"><span>Telefone</span>(31) 99555-4477</div>
+      <div class="info-row"><span>E-mail</span>contato@solaecouro.com.br</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 Sola & Couro — Sapataria Artesanal</div>
+    <div>FEITO E RESTAURADO À MÃO</div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  const revealTargets = document.querySelectorAll('.reveal');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('in-view'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
+</script>
+
+</body>
+</html>
