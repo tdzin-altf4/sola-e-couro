@@ -5,6 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sola & Couro — Sapataria Artesanal</title>
 <meta name="description" content="Sola & Couro — sapatos sob medida e reforma de calçados, feitos à mão em couro legítimo.">
+<link rel="canonical" href="https://tdzin-altf4.github.io/sola-e-couro/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F5EDE0'/%3E%3Cpath d='M6 22c0-3 2-5 5-5h10l5 3v2H6z' fill='%236B4226'/%3E%3Cpath d='M6 22h20v3a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z' fill='%23C99B5F'/%3E%3C/svg%3E">
+
+<meta property="og:title" content="Sola & Couro — Sapataria Artesanal">
+<meta property="og:description" content="Sapatos sob medida e reforma de calçados, feitos à mão em couro legítimo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tdzin-altf4.github.io/sola-e-couro/">
+<meta property="og:image" content="https://images.pexels.com/photos/18425418/pexels-photo-18425418.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sola & Couro — Sapataria Artesanal">
+<meta name="twitter:description" content="Sapatos sob medida e reforma de calçados, feitos à mão em couro legítimo.">
+<meta name="twitter:image" content="https://images.pexels.com/photos/18425418/pexels-photo-18425418.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Sola & Couro",
+  "description": "Sapataria artesanal: sapatos sob medida e reforma de calçados de couro.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua dos Sapateiros, 120 — Centro"
+  },
+  "telephone": "+5531995554477",
+  "email": "contato@solaecouro.com.br",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "08:00",
+    "closes": "18:00"
+  }
+}
+</script>
 <style>
   :root{
     --leather:#6B4226;
@@ -19,8 +52,15 @@
   html{scroll-behavior:smooth;}
   body{background:var(--cream); color:var(--leather-deep); font-family:Georgia,'Iowan Old Style',serif; line-height:1.65;}
   a{color:inherit; text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--leather); outline-offset:3px; border-radius:2px;}
   .wrap{max-width:1100px; margin:0 auto; padding:0 36px;}
   .sans{font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif;}
+
+  .skip-link{position:absolute; left:-999px; top:auto; background:var(--leather-deep); color:var(--cream); padding:12px 20px; z-index:100; font-size:13px;}
+  .skip-link:focus{left:16px; top:16px;}
+
+  .s-photo img, .anvil-photo img{transition:transform .3s ease;}
+  .service:hover .s-photo img, .workbench:hover .anvil-photo img{transform:scale(1.03);}
 
   nav{position:sticky; top:0; z-index:50; background:rgba(245,237,224,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
   .nav-row{display:flex; justify-content:space-between; align-items:center; padding:22px 36px;}
@@ -102,8 +142,11 @@
   .reveal.in-view{ opacity:1; transform:translateY(0); }
 
   @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
     .hammer, .impact-ring{ animation:none; }
     .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+    .s-photo img, .anvil-photo img{transition:none !important;}
+    .service:hover .s-photo img, .workbench:hover .anvil-photo img{transform:none;}
   }
 
   @media(max-width:900px){
@@ -120,9 +163,17 @@
     .proc-grid{grid-template-columns:1fr 1fr; gap:30px;}
     .contact-inner{grid-template-columns:1fr;}
   }
+
+  @media(max-width:380px){
+    .wrap{padding:0 20px;}
+    h1{font-size:27px;}
+    h2{font-size:26px;}
+  }
 </style>
 </head>
 <body>
+
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
 <nav>
   <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
@@ -132,13 +183,13 @@
       <a href="#processo">Processo</a>
       <a href="#contato">Visitar</a>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<header class="hero wrap">
+<header class="hero wrap" id="conteudo">
   <div class="hero-grid">
     <div>
       <div class="eyebrow">Sapataria e reforma de calçados</div>
@@ -149,7 +200,7 @@
     </div>
     <div class="workbench">
       <div class="anvil-photo">
-        <img src="https://images.pexels.com/photos/18425418/pexels-photo-18425418.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Sapateiro trabalhando em oficina tradicional">
+        <img src="https://images.pexels.com/photos/18425418/pexels-photo-18425418.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Sapateiro trabalhando em oficina tradicional" width="700" height="525" fetchpriority="high">
       </div>
       <div class="hammer">
         <svg viewBox="0 0 70 70">
@@ -169,28 +220,28 @@
   </div>
   <div class="services">
     <div class="service reveal">
-      <div class="s-photo"><img src="https://images.pexels.com/photos/12164656/pexels-photo-12164656.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sapato de couro artesanal"></div>
+      <div class="s-photo"><img src="https://images.pexels.com/photos/12164656/pexels-photo-12164656.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sapato de couro artesanal" width="400" height="400" loading="lazy"></div>
       <div class="s-info">
         <h3>Sapato Sob Medida</h3>
         <div class="price">A partir de R$ 890</div>
       </div>
     </div>
     <div class="service reveal" style="transition-delay:.06s">
-      <div class="s-photo"><img src="https://images.pexels.com/photos/34510831/pexels-photo-34510831.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Reforma de sapato de couro"></div>
+      <div class="s-photo"><img src="https://images.pexels.com/photos/34510831/pexels-photo-34510831.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Reforma de sapato de couro" width="400" height="400" loading="lazy"></div>
       <div class="s-info">
         <h3>Troca de Sola</h3>
         <div class="price">A partir de R$ 120</div>
       </div>
     </div>
     <div class="service reveal" style="transition-delay:.12s">
-      <div class="s-photo"><img src="https://images.pexels.com/photos/6462163/pexels-photo-6462163.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Artesão costurando couro"></div>
+      <div class="s-photo"><img src="https://images.pexels.com/photos/6462163/pexels-photo-6462163.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Artesão costurando couro" width="400" height="400" loading="lazy"></div>
       <div class="s-info">
         <h3>Costura & Reparo</h3>
         <div class="price">A partir de R$ 60</div>
       </div>
     </div>
     <div class="service reveal" style="transition-delay:.18s">
-      <div class="s-photo"><img src="https://images.pexels.com/photos/30954129/pexels-photo-30954129.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sapateiro finalizando calçado"></div>
+      <div class="s-photo"><img src="https://images.pexels.com/photos/30954129/pexels-photo-30954129.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sapateiro finalizando calçado" width="400" height="400" loading="lazy"></div>
       <div class="s-info">
         <h3>Tingimento & Polimento</h3>
         <div class="price">A partir de R$ 45</div>
@@ -199,7 +250,7 @@
   </div>
 </section>
 
-<div class="process">
+<div class="process" id="processo">
   <div class="wrap" style="padding:80px 0;">
     <div class="section-head reveal" style="margin-bottom:56px;">
       <div class="eyebrow" style="color:var(--tan);">Como trabalhamos</div>
@@ -221,13 +272,13 @@
         <div class="eyebrow">Visite a oficina</div>
         <h2>Aberto de <em>segunda a sábado</em></h2>
       </div>
-      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+      <a href="https://wa.me/5531995554477" class="btn btn-solid" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
     <div>
       <div class="info-row"><span>Endereço</span>Rua dos Sapateiros, 120 — Centro</div>
       <div class="info-row"><span>Horário</span>Segunda a sábado, 8h às 18h</div>
-      <div class="info-row"><span>Telefone</span>(31) 99555-4477</div>
-      <div class="info-row"><span>E-mail</span>contato@solaecouro.com.br</div>
+      <div class="info-row"><span>Telefone</span><a href="tel:+5531995554477">(31) 99555-4477</a></div>
+      <div class="info-row"><span>E-mail</span><a href="mailto:contato@solaecouro.com.br">contato@solaecouro.com.br</a></div>
     </div>
   </div>
 </section>
@@ -242,9 +293,15 @@
 <script>
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   const revealTargets = document.querySelectorAll('.reveal');
